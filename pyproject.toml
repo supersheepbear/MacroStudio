@@ -1,0 +1,29 @@
+[project]
+name = "macro-studio-windows"
+version = "0.1.0"
+description = "PySide6 Windows automation script studio for mouse and keyboard workflows"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyautogui>=0.9.54",
+    "pyside6>=6.11.0",
+]
+
+[project.scripts]
+macro-studio = "macro_studio.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/macro_studio"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
